@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Shakuntalam | Family Restaurant, Lohaghat</title>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --fire:#D64B0F;--fire-light:#F06B2A;--gold:#C8922A;--gold-light:#E8B84B;
+  --cream:#FFF8F0;--warm:#FEF0DC;--dark:#1C0F05;--ink:#2D1B0E;--muted:#7A5C3E;
+  --border:#E8D5B8;--green:#2E7D45;--red:#C0392B;--card:#FFFFFF;
+  --shadow:0 4px 24px rgba(28,15,5,0.1);--shadow-lg:0 12px 48px rgba(28,15,5,0.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Yeseva One',serif}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--warm)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,248,240,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;transition:box-shadow 0.3s}
+nav.scrolled{box-shadow:0 4px 30px rgba(28,15,5,0.12)}
+.nav-logo-name{font-family:'Yeseva One',serif;font-size:1.4rem;color:var(--fire);letter-spacing:0.02em}
+.nav-logo-sub{font-size:0.6rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav-cart-btn{position:relative;background:var(--fire);color:#fff;border:none;border-radius:100px;padding:10px 22px;font-family:'Nunito',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;letter-spacing:0.05em;display:flex;align-items:center;gap:8px;transition:background 0.2s,transform 0.15s,box-shadow 0.2s;box-shadow:0 4px 16px rgba(214,75,15,0.35)}
+.nav-cart-btn:hover{background:#B83D08;transform:translateY(-1px)}
+.cart-count{background:#fff;color:var(--fire);border-radius:50%;width:20px;height:20px;font-size:0.72rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+@keyframes bump{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.cart-count.bump{animation:bump 0.3s ease}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:80px 24px 40px}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(28,15,5,0.5) 0%,rgba(28,15,5,0.72) 55%,rgba(28,15,5,0.95) 100%)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 80%,rgba(214,75,15,0.2) 0%,transparent 40%),radial-gradient(circle at 85% 20%,rgba(200,146,42,0.18) 0%,transparent 40%)}
+.hero-content{position:relative;z-index:2;max-width:780px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,146,42,0.2);border:1px solid rgba(200,146,42,0.4);color:var(--gold-light);font-size:0.72rem;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;padding:6px 18px;border-radius:100px;margin-bottom:24px;animation:fadeUp 0.8s ease both}
+.hero-title{font-family:'Yeseva One',serif;font-size:clamp(3.2rem,9vw,7rem);color:#fff;line-height:1;margin-bottom:10px;animation:fadeUp 0.8s ease 0.15s both;text-shadow:0 4px 40px rgba(0,0,0,0.5)}
+.hero-title span{color:var(--gold-light)}
+.hero-tagline{font-size:1rem;color:rgba(255,255,255,0.68);font-weight:400;letter-spacing:0.06em;margin-bottom:40px;animation:fadeUp 0.8s ease 0.3s both}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.45s both}
+.btn-fire{background:linear-gradient(135deg,var(--fire-light),var(--fire));color:#fff;padding:15px 38px;border-radius:8px;font-weight:700;font-size:0.95rem;letter-spacing:0.06em;text-decoration:none;box-shadow:0 6px 28px rgba(214,75,15,0.5);border:none;cursor:pointer;font-family:'Nunito',sans-serif;transition:transform 0.2s,box-shadow 0.2s;display:inline-block}
+.btn-fire:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(214,75,15,0.6)}
+.btn-ghost{background:rgba(255,255,255,0.12);color:#fff;padding:15px 38px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.35);font-weight:600;font-size:0.95rem;letter-spacing:0.06em;text-decoration:none;font-family:'Nunito',sans-serif;transition:background 0.2s,border-color 0.2s;display:inline-block}
+.btn-ghost:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.6)}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:56px;animation:fadeUp 0.8s ease 0.6s both}
+.stat-num{font-family:'Yeseva One',serif;font-size:2rem;color:var(--gold-light);line-height:1}
+.stat-label{font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-top:3px}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.35);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;animation:bounce 2s ease infinite;display:flex;flex-direction:column;align-items:center;gap:5px}
+.scroll-hint::after{content:'↓';font-size:1.1rem}
+
+/* FEATURES BAR */
+.features-bar{background:var(--dark);display:flex;justify-content:center}
+.feature-item{display:flex;align-items:center;gap:12px;padding:20px 36px;border-right:1px solid rgba(255,255,255,0.08);flex:1;max-width:280px}
+.feature-item:last-child{border-right:none}
+.feature-icon{font-size:1.5rem;flex-shrink:0}
+.feature-text strong{display:block;color:#fff;font-size:0.86rem;font-weight:700}
+.feature-text span{color:rgba(255,255,255,0.42);font-size:0.74rem}
+
+/* SECTION */
+.section{padding:88px 24px}
+.section-center{text-align:center;max-width:680px;margin:0 auto 60px}
+.eyebrow{font-size:0.68rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--fire);margin-bottom:12px}
+.section-title{font-size:clamp(2rem,4vw,3rem);color:var(--dark);line-height:1.15;margin-bottom:16px}
+.section-desc{font-size:1rem;color:var(--muted);line-height:1.8;font-weight:400}
+.divider{width:48px;height:3px;background:linear-gradient(to right,var(--fire),var(--gold));border-radius:2px;margin:20px auto 0}
+
+/* CHEF SPECIAL */
+.special-section{background:var(--warm)}
+.special-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.special-img-wrap{position:relative}
+.special-img-wrap::before{content:'';position:absolute;inset:-14px -14px 14px 14px;border:1px solid rgba(200,146,42,0.35);border-radius:12px;pointer-events:none}
+.special-img-wrap img{width:100%;height:480px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow-lg);display:block}
+.special-img-badge{position:absolute;top:20px;left:20px;background:var(--fire);color:#fff;font-size:0.68rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;padding:5px 14px;border-radius:100px;box-shadow:0 4px 16px rgba(214,75,15,0.5)}
+.special-title{font-size:3rem;color:var(--dark);line-height:1.1;margin-bottom:4px}
+.special-subtitle{font-size:1rem;color:var(--muted);font-weight:500;margin-bottom:20px}
+.special-desc{font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:28px;font-weight:400}
+.special-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tag{background:var(--cream);border:1px solid var(--border);color:var(--muted);font-size:0.75rem;font-weight:600;padding:4px 14px;border-radius:100px}
+.price-main{font-family:'Yeseva One',serif;font-size:2.8rem;color:var(--fire)}
+.price-label{font-size:0.85rem;color:var(--muted);font-weight:500;margin-left:8px}
+
+/* MENU */
+.menu-section{background:var(--cream)}
+.menu-cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.cat-btn{background:#fff;border:1.5px solid var(--border);color:var(--muted);padding:9px 22px;border-radius:100px;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:'Nunito',sans-serif;letter-spacing:0.04em}
+.cat-btn:hover{border-color:var(--fire);color:var(--fire)}
+.cat-btn.active{background:var(--fire);border-color:var(--fire);color:#fff;box-shadow:0 4px 16px rgba(214,75,15,0.35)}
+.menu-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.menu-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform 0.25s,box-shadow 0.25s;display:flex;flex-direction:column}
+.menu-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card-img-wrap{position:relative;height:190px;overflow:hidden}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.menu-card:hover .card-img-wrap img{transform:scale(1.06)}
+.veg-badge{position:absolute;top:12px;left:12px;width:20px;height:20px;border-radius:3px;border:2px solid;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.9)}
+.veg-badge::after{content:'';width:8px;height:8px;border-radius:50%}
+.veg-badge.veg{border-color:var(--green)}.veg-badge.veg::after{background:var(--green)}
+.veg-badge.nonveg{border-color:var(--red)}.veg-badge.nonveg::after{background:var(--red)}
+.card-body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column;gap:8px}
+.card-name{font-family:'Yeseva One',serif;font-size:1.15rem;color:var(--dark)}
+.card-desc{font-size:0.82rem;color:var(--muted);line-height:1.65;font-weight:400;flex:1}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap}
+.card-tag{font-size:0.68rem;font-weight:700;padding:2px 10px;border-radius:100px;background:var(--warm);color:var(--muted);border:1px solid var(--border)}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.card-price{font-family:'Yeseva One',serif;font-size:1.35rem;color:var(--fire)}
+.add-btn{background:var(--fire);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:0.82rem;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:background 0.2s,transform 0.15s;letter-spacing:0.04em;display:flex;align-items:center;gap:5px}
+.add-btn:hover{background:#B83D08;transform:scale(1.04)}
+.qty-ctrl{display:flex;align-items:center;border-radius:8px;overflow:hidden;border:2px solid var(--fire)}
+.qty-btn{background:#fff;color:var(--fire);border:none;width:32px;height:34px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:background 0.15s;font-family:'Nunito',sans-serif}
+.qty-btn:hover{background:var(--warm)}
+.qty-num{background:var(--fire);color:#fff;width:32px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.9rem}
+
+/* CART SIDEBAR */
+.cart-overlay{position:fixed;inset:0;background:rgba(28,15,5,0.6);z-index:500;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(4px)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-sidebar{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;background:var(--card);z-index:501;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:-12px 0 48px rgba(28,15,5,0.2)}
+.cart-sidebar.open{transform:translateX(0)}
+.cart-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);background:var(--dark)}
+.cart-header h3{font-family:'Yeseva One',serif;font-size:1.4rem;color:#fff}
+.cart-header small{color:rgba(255,255,255,0.45);font-size:0.78rem;display:block;margin-top:2px}
+.cart-close{background:rgba(255,255,255,0.1);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.cart-close:hover{background:rgba(255,255,255,0.22)}
+.cart-items{flex:1;overflow-y:auto;padding:16px 24px;display:flex;flex-direction:column;gap:12px}
+.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);text-align:center;padding:40px}
+.cart-empty-icon{font-size:3.5rem;opacity:0.35}
+.cart-empty p{font-size:0.9rem;line-height:1.6;max-width:200px}
+.cart-item{display:flex;gap:12px;align-items:flex-start;background:var(--warm);border-radius:12px;padding:12px;border:1px solid var(--border)}
+.cart-item-img{width:60px;height:60px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-weight:700;font-size:0.9rem;color:var(--dark);margin-bottom:2px}
+.cart-item-price{font-size:0.82rem;color:var(--fire);font-weight:700}
+.cart-item-controls{display:flex;align-items:center;gap:8px;margin-top:6px}
+.cart-qty-btn{background:var(--card);border:1.5px solid var(--border);color:var(--ink);width:26px;height:26px;border-radius:6px;font-size:0.9rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color 0.15s}
+.cart-qty-btn:hover{border-color:var(--fire);color:var(--fire)}
+.cart-qty-num{font-weight:800;font-size:0.9rem;min-width:20px;text-align:center}
+.cart-item-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.74rem;margin-top:4px;text-decoration:underline;font-family:'Nunito',sans-serif;transition:color 0.15s}
+.cart-item-remove:hover{color:var(--red)}
+.cart-footer{border-top:1px solid var(--border);padding:20px 24px;background:var(--cream)}
+.cart-subtotal{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cart-subtotal span:first-child{font-size:0.85rem;color:var(--muted);font-weight:600}
+.cart-subtotal span:last-child{font-family:'Yeseva One',serif;font-size:1.4rem;color:var(--dark)}
+.checkout-btn{width:100%;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:10px;padding:15px;font-size:1rem;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity 0.2s,transform 0.15s;box-shadow:0 6px 24px rgba(37,211,102,0.35);letter-spacing:0.04em}
+.checkout-btn:hover{opacity:0.92;transform:translateY(-1px)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(28,15,5,0.72);z-index:600;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;padding:24px;backdrop-filter:blur(6px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--card);border-radius:20px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;transform:scale(0.92);transition:transform 0.3s;box-shadow:0 24px 80px rgba(28,15,5,0.35)}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-header{background:var(--dark);padding:24px 28px;border-radius:20px 20px 0 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.modal-header h3{font-family:'Yeseva One',serif;color:#fff;font-size:1.35rem}
+.modal-header p{color:rgba(255,255,255,0.45);font-size:0.78rem;margin-top:3px}
+.modal-close{background:rgba(255,255,255,0.1);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s}
+.modal-close:hover{background:rgba(255,255,255,0.2)}
+.modal-body{padding:28px}
+.order-summary{background:var(--warm);border-radius:12px;padding:16px;margin-bottom:24px;border:1px solid var(--border)}
+.order-summary-title{font-weight:800;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.order-line{display:flex;justify-content:space-between;font-size:0.87rem;padding:4px 0;color:var(--ink)}
+.order-line span:last-child{font-weight:700;color:var(--fire)}
+.order-total{display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;margin-top:8px;font-weight:800;font-size:1rem}
+.order-total span:last-child{font-family:'Yeseva One',serif;color:var(--fire);font-size:1.2rem}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:0.8rem;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:0.04em}
+.form-label .req{color:var(--fire)}
+.form-input,.form-textarea{width:100%;background:var(--warm);border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;font-family:'Nunito',sans-serif;font-size:0.92rem;color:var(--dark);transition:border-color 0.2s,box-shadow 0.2s;outline:none}
+.form-input:focus,.form-textarea:focus{border-color:var(--fire);box-shadow:0 0 0 3px rgba(214,75,15,0.12)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--muted);opacity:0.65}
+.form-textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.place-order-btn{width:100%;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:12px;padding:16px;font-size:1rem;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity 0.2s,transform 0.15s;box-shadow:0 6px 24px rgba(37,211,102,0.4);letter-spacing:0.05em;margin-top:8px}
+.place-order-btn:hover{opacity:0.92;transform:translateY(-1px)}
+.whatsapp-note{text-align:center;margin-top:12px;font-size:0.74rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.6}
+
+/* INFO */
+.info-section{background:var(--dark);padding:80px 24px}
+.info-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px}
+.info-card{text-align:center}
+.info-icon{font-size:2.5rem;margin-bottom:14px}
+.info-title{font-family:'Yeseva One',serif;font-size:1.3rem;color:#fff;margin-bottom:10px}
+.info-text{font-size:0.88rem;color:rgba(255,255,255,0.48);line-height:1.85;font-weight:400}
+.info-text a{color:var(--gold-light);text-decoration:none}.info-text a:hover{text-decoration:underline}
+
+footer{background:#0F0703;padding:28px 24px;text-align:center;border-top:1px solid rgba(200,146,42,0.15)}
+footer p{color:rgba(255,255,255,0.28);font-size:0.82rem}
+footer strong{color:rgba(255,255,255,0.55)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;padding:12px 24px;border-radius:100px;font-size:0.85rem;font-weight:700;z-index:1000;box-shadow:0 8px 32px rgba(0,0,0,0.3);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1),opacity 0.35s;opacity:0;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+@media(max-width:900px){
+  .special-grid{grid-template-columns:1fr}
+  .special-img-wrap img{height:300px}
+  .info-grid{grid-template-columns:1fr;gap:36px}
+  .features-bar{flex-wrap:wrap}
+  .feature-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.08);max-width:100%;width:100%}
+  .feature-item:last-child{border-bottom:none}
+  .form-row{grid-template-columns:1fr}
+  .section{padding:64px 20px}
+  .special-section .section{padding:64px 20px}
+}
+@media(max-width:600px){
+  nav{padding:0 16px;height:60px}
+  .hero-stats{gap:24px}
+  .cart-sidebar{width:100vw}
+}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div>
+    <div class="nav-logo-name">The Shakuntalam</div>
+    <div class="nav-logo-sub">Family Restaurant · Lohaghat</div>
+  </div>
+  <button class="nav-cart-btn" onclick="toggleCart()">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌶 Authentic Pahadi Flavours Since Day One</div>
+    <h1 class="hero-title">The <span>Shakuntalam</span></h1>
+    <p class="hero-tagline">📍 Near SDM Court, Lohaghat, Uttarakhand &nbsp;·&nbsp; Open 10 AM – 10:30 PM</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-fire">🍽 Order Now</a>
+      <a href="https://wa.me/919818382506" target="_blank" class="btn-ghost">💬 WhatsApp Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">34+</div><div class="stat-label">Dishes</div></div>
+      <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Rated</div></div>
+      <div class="stat"><div class="stat-num">Fast</div><div class="stat-label">Delivery</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Fresh</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<div class="features-bar">
+  <div class="feature-item"><div class="feature-icon">🚴</div><div class="feature-text"><strong>Home Delivery</strong><span>Order via WhatsApp</span></div></div>
+  <div class="feature-item"><div class="feature-icon">🌿</div><div class="feature-text"><strong>Farm Fresh</strong><span>Local ingredients daily</span></div></div>
+  <div class="feature-item"><div class="feature-icon">🏔</div><div class="feature-text"><strong>Pahadi Recipes</strong><span>Authentic mountain flavours</span></div></div>
+  <div class="feature-item"><div class="feature-icon">👨‍👩‍👧</div><div class="feature-text"><strong>Family Friendly</strong><span>Veg &amp; Non-veg both</span></div></div>
+</div>
+
+<!-- CHEF SPECIAL -->
+<section class="special-section">
+  <div class="section" style="padding:88px 48px">
+    <div class="special-grid">
+      <div class="special-img-wrap">
+        <span class="special-img-badge">⭐ Chef's Pick</span>
+        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" alt="Pahadi Special Thali"/>
+      </div>
+      <div>
+        <div class="eyebrow" style="text-align:left">Today's Recommendation</div>
+        <h2 class="special-title">Pahadi Special<br>Thali</h2>
+        <p class="special-subtitle">The true taste of Uttarakhand</p>
+        <p class="special-desc">A royal spread of Pahadi delicacies — featuring slow-cooked Gahat ki Dal, crispy Aloo ke Gutke, fluffy steamed rice, seasonal sabzi, piping hot rotis straight from the tawa, and refreshing raita. Every ingredient sourced from the local hills of Champawat district. Filling, wholesome, and bursting with mountain soul.</p>
+        <div class="special-tags">
+          <span class="tag">🌿 Pure Veg</span>
+          <span class="tag">🏔 Pahadi Style</span>
+          <span class="tag">🍛 Complete Meal</span>
+          <span class="tag">🌶 Mildly Spiced</span>
+        </div>
+        <div>
+          <span class="price-main">₹320</span>
+          <span class="price-label">per person</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section section">
+  <div class="section-center">
+    <div class="eyebrow">What We Serve</div>
+    <h2 class="section-title">Our Menu</h2>
+    <p class="section-desc">Add items to your cart and place your order — we'll send it straight to our kitchen on WhatsApp!</p>
+    <div class="divider"></div>
+  </div>
+  <div class="menu-cats">
+    <button class="cat-btn active" data-cat="all">All Items</button>
+    <button class="cat-btn" data-cat="pahadi">🏔 Pahadi Specials</button>
+    <button class="cat-btn" data-cat="curry">🍛 Curries &amp; Dal</button>
+    <button class="cat-btn" data-cat="rice">🍚 Rice &amp; Biryani</button>
+    <button class="cat-btn" data-cat="bread">🫓 Breads</button>
+    <button class="cat-btn" data-cat="snacks">🍟 Snacks</button>
+    <button class="cat-btn" data-cat="nonveg">🍗 Non-Veg</button>
+    <button class="cat-btn" data-cat="drinks">🥤 Drinks &amp; Sweets</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- INFO -->
+<section class="info-section">
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <div class="info-title">Find Us</div>
+      <div class="info-text">Near SDM Court, Lohaghat<br>Champawat District<br>Uttarakhand — 262523</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">⏰</div>
+      <div class="info-title">Opening Hours</div>
+      <div class="info-text">Monday – Sunday<br>10:00 AM – 10:30 PM<br><br>Open all 7 days!</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📞</div>
+      <div class="info-title">Call or WhatsApp</div>
+      <div class="info-text">
+        <a href="tel:+919818382506">+91 98183 82506</a><br><br>
+        <a href="https://wa.me/919818382506" target="_blank">💬 Message on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>The Shakuntalam Family Restaurant</strong> &nbsp;·&nbsp; Made with ❤️ in Lohaghat</p>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div>
+      <h3>Your Cart</h3>
+      <small id="cartItemCount">0 items</small>
+    </div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsList">
+    <div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty. Browse our menu and add your favourites!</p></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">
+      <span>💬</span> Proceed to Order
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3>Complete Your Order</h3>
+        <p>Fill your details — we'll send it to the restaurant</p>
+      </div>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="order-summary">
+        <div class="order-summary-title">📋 Order Summary</div>
+        <div id="modalOrderLines"></div>
+        <div class="order-total"><span>Total</span><span id="modalTotal">₹0</span></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="custName">Your Name <span class="req">*</span></label>
+          <input class="form-input" id="custName" type="text" placeholder="e.g. Ramesh Kumar"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="custPhone">Phone Number <span class="req">*</span></label>
+          <input class="form-input" id="custPhone" type="tel" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="custAddress">Delivery Address <span class="req">*</span></label>
+        <input class="form-input" id="custAddress" type="text" placeholder="House no., Street, Area, Lohaghat"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="custNote">Special Instructions</label>
+        <textarea class="form-textarea" id="custNote" placeholder="Extra spicy? No onion? Let us know..."></textarea>
+      </div>
+      <button class="place-order-btn" onclick="placeOrder()">
+        <span style="font-size:1.2rem">💬</span> Send Order on WhatsApp
+      </button>
+      <p class="whatsapp-note">🔒 Your order goes directly to our restaurant. Pay cash on delivery — no advance needed.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<script>
+const menuItems=[
+  {id:1,name:"Pahadi Special Thali",cat:"pahadi",price:320,type:"veg",img:"https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80",desc:"Gahat dal, Aloo ke Gutke, steamed rice, seasonal sabzi, hot rotis & raita. A complete Pahadi meal.",tags:["🏔 Pahadi","🌿 Veg","⭐ Must Try"]},
+  {id:2,name:"Gahat Ki Dal",cat:"pahadi",price:150,type:"veg",img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",desc:"Traditional Pahadi horse gram lentil slow-cooked with local herbs and mustard oil. A Kumaon classic.",tags:["🏔 Pahadi","🌿 Veg"]},
+  {id:3,name:"Aloo Ke Gutke",cat:"pahadi",price:120,type:"veg",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80",desc:"Crispy cubed potatoes tossed in jakhiya seeds, red chillies & coriander. The soul of Kumaoni cuisine.",tags:["🏔 Pahadi","🌶 Spicy"]},
+  {id:4,name:"Bhatt Ki Churkani",cat:"pahadi",price:140,type:"veg",img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",desc:"Black soybean curry cooked Pahadi style with aromatic tempering. Nutritious and deeply flavourful.",tags:["🏔 Pahadi","🌿 Veg"]},
+  {id:5,name:"Paneer Butter Masala",cat:"curry",price:220,type:"veg",img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80",desc:"Silky smooth tomato-cream gravy hugging tender paneer cubes. Rich, aromatic and absolutely divine.",tags:["🌿 Veg","🍛 Gravy","⭐ Popular"]},
+  {id:6,name:"Dal Makhani",cat:"curry",price:190,type:"veg",img:"https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=600&q=80",desc:"Overnight slow-cooked black lentils with cream, butter and smoky spices. Comfort in a bowl.",tags:["🌿 Veg","🍛 Gravy"]},
+  {id:7,name:"Shahi Paneer",cat:"curry",price:240,type:"veg",img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80",desc:"Royal Mughlai style paneer in cashew-onion cream gravy. Rich, indulgent and fragrant with cardamom.",tags:["🌿 Veg","👑 Royal"]},
+  {id:8,name:"Kadai Paneer",cat:"curry",price:230,type:"veg",img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80",desc:"Bold, rustic paneer with bell peppers & crushed coriander in a classic kadai. Spice lovers' favourite.",tags:["🌿 Veg","🌶 Spicy"]},
+  {id:9,name:"Palak Paneer",cat:"curry",price:210,type:"veg",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80",desc:"Fresh spinach purée blended with spices and soft paneer. Nutritious, vibrant and utterly satisfying.",tags:["🌿 Veg","💚 Healthy"]},
+  {id:10,name:"Mix Veg Curry",cat:"curry",price:160,type:"veg",img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",desc:"A medley of seasonal vegetables slow-cooked in an aromatic onion-tomato masala.",tags:["🌿 Veg","🥕 Fresh"]},
+  {id:11,name:"Tadka Dal",cat:"curry",price:130,type:"veg",img:"https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=600&q=80",desc:"Yellow lentils tempered with cumin, garlic & ghee. Simple, soul-warming and incredibly delicious.",tags:["🌿 Veg","🥣 Dal"]},
+  {id:12,name:"Chicken Biryani",cat:"rice",price:280,type:"nonveg",img:"https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",desc:"Fragrant long-grain basmati layered with tender chicken marinated in yogurt & whole spices. Dum cooked.",tags:["🍗 Non-Veg","🍚 Biryani","⭐ Best Seller"]},
+  {id:13,name:"Veg Biryani",cat:"rice",price:200,type:"veg",img:"https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600&q=80",desc:"Aromatic basmati rice layered with fresh vegetables, saffron & caramelised onions. Light yet indulgent.",tags:["🌿 Veg","🍚 Biryani"]},
+  {id:14,name:"Steamed Rice",cat:"rice",price:60,type:"veg",img:"https://images.unsplash.com/photo-1536304993881-ff86e0c9c5ab?auto=format&fit=crop&w=600&q=80",desc:"Fluffy long-grain basmati rice, perfectly cooked. Pairs beautifully with any curry or dal.",tags:["🌿 Veg","🍚 Rice"]},
+  {id:15,name:"Jeera Rice",cat:"rice",price:90,type:"veg",img:"https://images.unsplash.com/photo-1536304993881-ff86e0c9c5ab?auto=format&fit=crop&w=600&q=80",desc:"Basmati rice tempered with cumin seeds and a hint of ghee. Fragrant, light and addictive.",tags:["🌿 Veg","🍚 Rice"]},
+  {id:16,name:"Tandoori Roti",cat:"bread",price:20,type:"veg",img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80",desc:"Freshly baked whole wheat roti in our clay tandoor. Soft inside, lightly charred outside.",tags:["🌿 Veg","🫓 Bread"]},
+  {id:17,name:"Butter Naan",cat:"bread",price:35,type:"veg",img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80",desc:"Pillowy soft leavened bread baked in the tandoor and brushed generously with butter.",tags:["🌿 Veg","🫓 Bread","⭐ Popular"]},
+  {id:18,name:"Garlic Naan",cat:"bread",price:45,type:"veg",img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80",desc:"Fluffy naan topped with roasted garlic and coriander, baked to perfection in our tandoor.",tags:["🌿 Veg","🧄 Garlic"]},
+  {id:19,name:"Lachha Paratha",cat:"bread",price:40,type:"veg",img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80",desc:"Multi-layered whole wheat paratha cooked on the tawa with ghee. Flaky, buttery and irresistible.",tags:["🌿 Veg","🫓 Bread"]},
+  {id:20,name:"Missi Roti",cat:"bread",price:30,type:"veg",img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80",desc:"Flavourful gram flour flatbread spiced with ajwain, onion and coriander. A Pahadi favourite.",tags:["🏔 Pahadi","🌿 Veg"]},
+  {id:21,name:"Samosa (2 pcs)",cat:"snacks",price:40,type:"veg",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80",desc:"Crispy golden pastry filled with spiced potatoes & peas. Served hot with green chutney & tamarind.",tags:["🌿 Veg","🍟 Fried","☕ Snack"]},
+  {id:22,name:"Veg Pakora",cat:"snacks",price:80,type:"veg",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80",desc:"Assorted vegetables in seasoned chickpea batter, deep fried to crispy golden perfection.",tags:["🌿 Veg","🍟 Fried"]},
+  {id:23,name:"Paneer Tikka",cat:"snacks",price:220,type:"veg",img:"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80",desc:"Cubes of marinated paneer grilled in the tandoor with peppers and onions. Smoky, tangy and tender.",tags:["🌿 Veg","🔥 Tandoor","⭐ Popular"]},
+  {id:24,name:"Aloo Tikki",cat:"snacks",price:60,type:"veg",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80",desc:"Crispy shallow-fried potato patties seasoned with spices. Served with chutneys — perfect evening snack.",tags:["🌿 Veg","🍟 Fried"]},
+  {id:25,name:"Butter Chicken",cat:"nonveg",price:280,type:"nonveg",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80",desc:"Succulent chicken in a velvety tomato-butter-cream sauce. The iconic dish loved across India.",tags:["🍗 Non-Veg","🍛 Gravy","⭐ Best Seller"]},
+  {id:26,name:"Chicken Curry",cat:"nonveg",price:250,type:"nonveg",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80",desc:"Bone-in chicken slow-cooked in a robust onion-tomato-spice gravy. Bold, flavourful and satisfying.",tags:["🍗 Non-Veg","🌶 Spicy"]},
+  {id:27,name:"Egg Curry",cat:"nonveg",price:160,type:"nonveg",img:"https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=600&q=80",desc:"Boiled eggs simmered in a spiced masala gravy with onions and tomatoes. Simple, hearty and delicious.",tags:["🥚 Egg","🍛 Gravy"]},
+  {id:28,name:"Mutton Curry",cat:"nonveg",price:350,type:"nonveg",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80",desc:"Tender mutton slow-cooked Pahadi style with mountain spices. Weekend special — limited availability!",tags:["🏔 Pahadi","🥩 Mutton","🌶 Spicy"]},
+  {id:29,name:"Chicken Tandoori",cat:"nonveg",price:300,type:"nonveg",img:"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80",desc:"Half chicken marinated in yogurt and spices, chargrilled in the tandoor for that signature smoky char.",tags:["🍗 Non-Veg","🔥 Tandoor","⭐ Popular"]},
+  {id:30,name:"Masala Chai",cat:"drinks",price:30,type:"veg",img:"https://images.unsplash.com/photo-1562547256-2c5ee93714c8?auto=format&fit=crop&w=600&q=80",desc:"Strong, fragrant tea brewed with ginger, cardamom and a secret spice blend. Pahadi style.",tags:["☕ Chai","🌿 Hot"]},
+  {id:31,name:"Lassi (Sweet / Salt)",cat:"drinks",price:60,type:"veg",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80",desc:"Thick, frothy churned yogurt drink. Sweet or salted — both made fresh daily with whole milk.",tags:["🥛 Dairy","❄️ Chilled"]},
+  {id:32,name:"Fresh Lime Soda",cat:"drinks",price:50,type:"veg",img:"https://images.unsplash.com/photo-1437418747212-8d9709afab22?auto=format&fit=crop&w=600&q=80",desc:"Chilled soda with fresh lime, black salt and mint. Refreshing, tangy and the perfect summer cooler.",tags:["🍋 Lime","❄️ Cold"]},
+  {id:33,name:"Gulab Jamun (2 pcs)",cat:"drinks",price:60,type:"veg",img:"https://images.unsplash.com/photo-1666795599746-0f62dfa29a07?auto=format&fit=crop&w=600&q=80",desc:"Soft milk-solid dumplings soaked in rose-flavoured sugar syrup. The perfect sweet ending to any meal.",tags:["🌿 Veg","🍮 Sweet"]},
+  {id:34,name:"Gajar Halwa",cat:"drinks",price:90,type:"veg",img:"https://images.unsplash.com/photo-1666795599746-0f62dfa29a07?auto=format&fit=crop&w=600&q=80",desc:"Slow-cooked grated carrots in milk, sugar and ghee, garnished with dry fruits. A winter classic.",tags:["🌿 Veg","🍮 Sweet","❄️ Seasonal"]}
+];
+
+let cart={};
+function getItem(id){return menuItems.find(m=>m.id===id)}
+
+function renderMenu(cat='all'){
+  const grid=document.getElementById('menuGrid');
+  grid.innerHTML='';
+  const list=cat==='all'?menuItems:menuItems.filter(m=>m.cat===cat);
+  list.forEach(item=>{
+    const q=cart[item.id]||0;
+    const card=document.createElement('div');
+    card.className='menu-card';
+    card.id=`card-${item.id}`;
+    card.innerHTML=`
+      <div class="card-img-wrap">
+        <img src="${item.img}" alt="${item.name}" loading="lazy"/>
+        <div class="veg-badge ${item.type}"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${item.name}</div>
+        <div class="card-desc">${item.desc}</div>
+        <div class="card-tags">${item.tags.map(t=>`<span class="card-tag">${t}</span>`).join('')}</div>
+        <div class="card-footer">
+          <div class="card-price">₹${item.price}</div>
+          <div id="ctrl-${item.id}">${ctrlHTML(item.id,q)}</div>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function ctrlHTML(id,q){
+  if(q===0)return`<button class="add-btn" onclick="addItem(${id})">＋ Add</button>`;
+  return`<div class="qty-ctrl"><button class="qty-btn" onclick="changeQty(${id},-1)">−</button><div class="qty-num">${q}</div><button class="qty-btn" onclick="changeQty(${id},1)">+</button></div>`;
+}
+
+function addItem(id){
+  cart[id]=(cart[id]||0)+1;
+  updateCtrl(id);updateCartUI();
+  const cc=document.getElementById('cartCount');
+  cc.classList.remove('bump');void cc.offsetWidth;cc.classList.add('bump');
+  showToast(`✅ Added ${getItem(id).name}!`);
+}
+
+function changeQty(id,delta){
+  cart[id]=(cart[id]||0)+delta;
+  if(cart[id]<=0)delete cart[id];
+  updateCtrl(id);updateCartUI();
+}
+
+function updateCtrl(id){
+  const el=document.getElementById(`ctrl-${id}`);
+  if(el)el.innerHTML=ctrlHTML(id,cart[id]||0);
+}
+
+function updateCartUI(){
+  const ids=Object.keys(cart);
+  const totalQty=ids.reduce((s,id)=>s+(cart[id]||0),0);
+  const totalPrice=ids.reduce((s,id)=>s+(cart[id]||0)*getItem(parseInt(id)).price,0);
+  document.getElementById('cartCount').textContent=totalQty;
+  document.getElementById('cartTotal').textContent=`₹${totalPrice}`;
+  document.getElementById('cartItemCount').textContent=`${totalQty} item${totalQty!==1?'s':''}`;
+  const list=document.getElementById('cartItemsList');
+  if(!ids.length){
+    list.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty. Browse our menu and add your favourites!</p></div>`;
+    return;
+  }
+  list.innerHTML=ids.map(id=>{
+    const it=getItem(parseInt(id)),q=cart[id];
+    return`<div class="cart-item">
+      <img class="cart-item-img" src="${it.img}" alt="${it.name}"/>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${it.name}</div>
+        <div class="cart-item-price">₹${it.price} × ${q} = ₹${it.price*q}</div>
+        <div class="cart-item-controls">
+          <button class="cart-qty-btn" onclick="changeQty(${id},-1)">−</button>
+          <span class="cart-qty-num">${q}</span>
+          <button class="cart-qty-btn" onclick="changeQty(${id},1)">+</button>
+        </div>
+        <button class="cart-item-remove" onclick="changeQty(${id},-${q})">Remove</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCart(){
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartSidebar').classList.toggle('open');
+}
+
+function openCheckout(){
+  const ids=Object.keys(cart);
+  if(!ids.length){showToast('🛒 Add some items first!');return;}
+  const total=ids.reduce((s,id)=>s+(cart[id]||0)*getItem(parseInt(id)).price,0);
+  document.getElementById('modalOrderLines').innerHTML=ids.map(id=>{const it=getItem(parseInt(id)),q=cart[id];return`<div class="order-line"><span>${it.name} × ${q}</span><span>₹${it.price*q}</span></div>`;}).join('');
+  document.getElementById('modalTotal').textContent=`₹${total}`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+}
+
+function closeCheckout(){document.getElementById('modalOverlay').classList.remove('open')}
+
+function placeOrder(){
+  const name=document.getElementById('custName').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  const address=document.getElementById('custAddress').value.trim();
+  const note=document.getElementById('custNote').value.trim();
+  if(!name){showToast('⚠️ Please enter your name');document.getElementById('custName').focus();return}
+  if(!phone){showToast('⚠️ Please enter your phone number');document.getElementById('custPhone').focus();return}
+  if(!address){showToast('⚠️ Please enter your delivery address');document.getElementById('custAddress').focus();return}
+
+  const ids=Object.keys(cart);
+  const total=ids.reduce((s,id)=>s+(cart[id]||0)*getItem(parseInt(id)).price,0);
+  let msg=`🍽 *NEW ORDER — The Shakuntalam*\n\n`;
+  msg+=`👤 *Customer Details*\n`;
+  msg+=`• Name: ${name}\n• Phone: ${phone}\n• Address: ${address}\n`;
+  if(note)msg+=`• Note: ${note}\n`;
+  msg+=`\n📋 *Order Items*\n`;
+  ids.forEach(id=>{const it=getItem(parseInt(id));msg+=`• ${it.name} × ${cart[id]} — ₹${it.price*cart[id]}\n`;});
+  msg+=`\n💰 *Total: ₹${total}*\n_Payment: Cash on Delivery_\n_Ordered at ${new Date().toLocaleTimeString('en-IN')}_`;
+
+  window.open(`https://wa.me/919818382506?text=${encodeURIComponent(msg)}`,'_blank');
+  cart={};updateCartUI();closeCheckout();renderMenu(currentCat);
+  showToast('🎉 Order sent! Check your WhatsApp.');
+}
+
+let currentCat='all';
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat=btn.dataset.cat;
+    renderMenu(currentCat);
+  });
+});
+
+let toastTimer;
+function showToast(msg){
+  clearTimeout(toastTimer);
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>40));
+
+renderMenu();updateCartUI();
+</script>
+</body>
+</html>
